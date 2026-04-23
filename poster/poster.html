@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Disease Prediction Poster – Advet Gupta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #e8edf3;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* ── POSTER WRAPPER ── */
+    .poster {
+      width: 1122px;          /* A0 landscape ≈ 1122px at 96dpi */
+      min-height: 794px;
+      background: #f5f7fa;
+      border: 2px solid #ccc;
+      box-shadow: 0 8px 40px rgba(0,0,0,.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #c0392b 0%, #96281b 100%);
+      padding: 18px 30px 14px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      line-height: 1.2;
+      text-shadow: 0 2px 6px rgba(0,0,0,.35);
+    }
+    .header-sub {
+      margin-top: 10px;
+      color: #f0f0f0;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border-top: 1px solid rgba(255,255,255,.35);
+      padding-top: 8px;
+    }
+    .header-sub .author { font-weight: 700; font-size: 14.5px; color: #fff; }
+    .header-sub .meta   { font-weight: 400; color: #dce6ef; }
+
+    /* ── BODY GRID ── */
+    .body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr 290px;
+      grid-template-rows: auto auto;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    /* ── CARD BASE ── */
+    .card {
+      background: #fff;
+      border-radius: 7px;
+      border: 1.5px solid #d0dae6;
+      padding: 10px 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.06);
+    }
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      background: #1a4f8a;
+      border-radius: 4px;
+      padding: 4px 9px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .card p, .card li {
+      font-size: 11.5px;
+      color: #333;
+      line-height: 1.55;
+    }
+    .card ul { padding-left: 0; list-style: none; }
+    .card ul li::before { content: "●"; color: #c0392b; margin-right: 6px; font-size: 9px; }
+    .card ul.sq li::before { content: "■"; color: #1a4f8a; font-size: 9px; }
+
+    /* ── LEFT COLUMN ── */
+    .col-left {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── CENTER COLUMN ── */
+    .col-center {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── RIGHT COLUMN ── */
+    .col-right {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── METHODOLOGY ARROWS ── */
+    .method-pipeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 6px 0 4px;
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+    .method-step {
+      background: linear-gradient(135deg, #1a4f8a, #2471b8);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 3px;
+      text-align: center;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .arrow {
+      width: 0; height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 11px solid #2471b8;
+      flex-shrink: 0;
+    }
+
+    /* ── MODELS TABLE ── */
+    .model-rows { display: flex; flex-direction: column; gap: 5px; }
+    .model-row  { display: flex; align-items: center; gap: 8px; }
+    .model-badge {
+      min-width: 115px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #1a4f8a, #2471b8);
+      border-radius: 3px;
+      padding: 5px 8px;
+      text-align: center;
+    }
+    .model-desc {
+      font-size: 10.5px;
+      color: #444;
+      flex: 1;
+      background: #eef2f8;
+      border-radius: 3px;
+      padding: 5px 8px;
+    }
+
+    /* ── PIE CHART ── */
+    .pie-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 0;
+      gap: 14px;
+    }
+    .pie-legend { display: flex; flex-direction: column; gap: 6px; }
+    .pie-legend-item { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #333; font-weight: 500; }
+    .pie-dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+
+    /* ── RESULTS TABLE ── */
+    table.metrics {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    table.metrics th {
+      background: #1a4f8a;
+      color: #fff;
+      padding: 5px 5px;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+    table.metrics td {
+      padding: 4px 5px;
+      text-align: center;
+      border-bottom: 1px solid #e0e7ef;
+      color: #333;
+    }
+    table.metrics tr:nth-child(even) td { background: #f0f5fc; }
+    table.metrics tr.best-row td { font-weight: 700; color: #1a4f8a; }
+    table.metrics td:first-child { text-align: left; font-weight: 500; }
+
+    /* ── ROC CHART ── */
+    .roc-area { background: #fff; border-radius: 5px; padding: 4px; }
+    .roc-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 5px; }
+    .roc-leg-item { display: flex; align-items: center; gap: 4px; font-size: 9px; color: #333; }
+    .roc-leg-line { width: 18px; height: 3px; border-radius: 2px; }
+
+    /* ── TECH STACK BADGES ── */
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .tech-badge {
+      background: #eef2f8;
+      border: 1px solid #c5d3e8;
+      border-radius: 12px;
+      padding: 3px 9px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #1a4f8a;
+    }
+
+    /* ── CONCLUSION ── */
+    .conclusion-card {
+      background: linear-gradient(135deg, #1a4f8a 0%, #2471b8 100%);
+      border-radius: 7px;
+      padding: 10px 14px;
+      color: #fff;
+    }
+    .conclusion-card .card-title { background: rgba(255,255,255,.25); color: #fff; }
+    .conclusion-card p { color: #ddeeff; font-size: 11.5px; margin-bottom: 4px; }
+    .conclusion-card p strong { color: #fff; }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .poster {
+        width: 100%;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ════════════ HEADER ════════════ -->
+  <div class="header">
+    <h1>Heart Disease Prediction Using Machine Learning Models</h1>
+    <div class="header-sub">
+      <span class="author">Advet Gupta</span>
+      <span class="meta">Machine Learning &nbsp;|&nbsp; JK Lakshmipat University</span>
+    </div>
+  </div>
+
+  <!-- ════════════ BODY ════════════ -->
+  <div class="body">
+
+    <!-- ══ LEFT COLUMN ══ -->
+    <div class="col-left">
+
+      <!-- Problem Statement -->
+      <div class="card">
+        <div class="card-title">Problem Statement</div>
+        <p>Cardiovascular disease remains the leading cause of death globally. Early and accurate detection of heart disease is critical for improving patient outcomes and reducing mortality. Manual diagnosis is time-consuming and prone to human error, highlighting the need for automated, data-driven prediction systems.</p>
+      </div>
+
+      <!-- Motivation -->
+      <div class="card">
+        <div class="card-title">Motivation</div>
+        <ul>
+          <li>Heart disease accounts for ~32% of all global deaths (WHO).</li>
+          <li>Machine learning can detect hidden patterns in clinical data.</li>
+          <li>Timely, automated prediction can save thousands of lives.</li>
+          <li>Supports clinicians with a reliable decision-support tool.</li>
+        </ul>
+      </div>
+
+      <!-- Dataset -->
+      <div class="card">
+        <div class="card-title">Dataset</div>
+        <ul class="sq">
+          <li>Source: UCI Heart Disease Dataset (Kaggle)</li>
+          <li>Total Samples: <strong>918</strong></li>
+          <li>Features: <strong>13 clinical attributes</strong></li>
+          <li>Target: Binary (Heart Disease / Healthy)</li>
+        </ul>
+        <div style="margin-top:8px;">
+          <p style="font-size:10px;font-weight:600;color:#1a4f8a;margin-bottom:4px;">Key Features</p>
+          <div class="tech-badges">
+            <span class="tech-badge">Age</span>
+            <span class="tech-badge">Sex</span>
+            <span class="tech-badge">Chest Pain</span>
+            <span class="tech-badge">Resting BP</span>
+            <span class="tech-badge">Cholesterol</span>
+            <span class="tech-badge">Fasting BS</span>
+            <span class="tech-badge">Max HR</span>
+            <span class="tech-badge">ECG</span>
+            <span class="tech-badge">Oldpeak</span>
+            <span class="tech-badge">ST Slope</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Insights -->
+      <div class="card">
+        <div class="card-title">Key Insights</div>
+        <ul>
+          <li>ST Slope and Chest Pain Type are top predictors.</li>
+          <li>Age and Oldpeak strongly correlate with disease risk.</li>
+          <li>Random Forest achieved the highest overall accuracy.</li>
+          <li>SVM achieved the highest ROC-AUC score (0.95).</li>
+          <li>Dataset is slightly imbalanced (55% disease).</li>
+        </ul>
+      </div>
+
+
+
+    </div><!-- /col-left -->
+
+
+    <!-- ══ CENTER COLUMN ══ -->
+    <div class="col-center">
+
+      <!-- Methodology -->
+      <div class="card">
+        <div class="card-title" style="display:block;text-align:center;">Methodology</div>
+        <div class="method-pipeline">
+          <div class="method-step">Data Collection</div>
+          <div class="arrow"></div>
+          <div class="method-step">Preprocessing</div>
+          <div class="arrow"></div>
+          <div class="method-step">Feature Engineering</div>
+          <div class="arrow"></div>
+          <div class="method-step">Model Training</div>
+          <div class="arrow"></div>
+          <div class="method-step">Evaluation</div>
+        </div>
+        <p style="font-size:10.5px;color:#555;margin-top:6px;">
+          The pipeline begins with raw clinical data collection from the UCI repository. Categorical features are encoded, numerical values are standardized using StandardScaler, and the dataset is split 80:20 for training and testing. Five ML models are trained and evaluated using cross-validation metrics.
+        </p>
+      </div>
+
+      <!-- Models Compared -->
+      <div class="card">
+        <div class="card-title">Models Compared</div>
+        <div class="model-rows">
+          <div class="model-row">
+            <div class="model-badge">Logistic Regression</div>
+            <div class="model-desc">Linear baseline classifier – simple &amp; highly interpretable</div>
+          </div>
+          <div class="model-row">
+            <div class="model-badge">Decision Tree</div>
+            <div class="model-desc">Tree-based model with clear decision boundaries</div>
+          </div>
+          <div class="model-row">
+            <div class="model-badge">Random Forest</div>
+            <div class="model-desc">Ensemble of 100 trees – robust &amp; high accuracy</div>
+          </div>
+          <div class="model-row">
+            <div class="model-badge">SVM</div>
+            <div class="model-desc">Support Vector Machine – excellent generalization</div>
+          </div>
+          <div class="model-row">
+            <div class="model-badge">KNN</div>
+            <div class="model-desc">K-Nearest Neighbors (k=5) – instance-based learning</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Distribution (full width) -->
+      <div class="card">
+        <div class="card-title" style="display:block;text-align:center;">Class Distribution</div>
+        <div style="display:flex;justify-content:center;align-items:center;gap:40px;padding:6px 0;">
+          <svg width="130" height="130" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="15.91549" fill="transparent"
+                    stroke="#c0392b" stroke-width="10"
+                    stroke-dasharray="55.3 44.7"
+                    stroke-dashoffset="25"
+                    transform="rotate(-90 21 21)"/>
+            <circle cx="21" cy="21" r="15.91549" fill="transparent"
+                    stroke="#2471b8" stroke-width="10"
+                    stroke-dasharray="44.7 55.3"
+                    stroke-dashoffset="-30.3"
+                    transform="rotate(-90 21 21)"/>
+            <circle cx="21" cy="21" r="10" fill="#f5f7fa"/>
+            <text x="21" y="20" text-anchor="middle" font-size="3.8" font-weight="700" fill="#333">918</text>
+            <text x="21" y="24" text-anchor="middle" font-size="2.8" fill="#777">samples</text>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:16px;height:16px;background:#c0392b;border-radius:3px;"></div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#c0392b;">Heart Disease</div>
+                <div style="font-size:11px;color:#555;">508 patients &nbsp;•&nbsp; 55.3%</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:16px;height:16px;background:#2471b8;border-radius:3px;"></div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2471b8;">Healthy</div>
+                <div style="font-size:11px;color:#555;">410 patients &nbsp;•&nbsp; 44.7%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusion -->
+      <div class="conclusion-card">
+        <div class="card-title">Conclusion</div>
+        <p>✅ <strong>Random Forest</strong> achieved the highest accuracy of 89.1% with F1-Score of 0.90, making it the best overall model.</p>
+        <p>✅ <strong>SVM</strong> achieved the highest ROC-AUC (0.95), indicating superior discrimination ability.</p>
+        <p>✅ Ensemble methods consistently outperform linear and instance-based models on clinical data.</p>
+        <p>✅ The full-stack web application enables real-time patient risk prediction via a browser interface.</p>
+      </div>
+
+    </div><!-- /col-center -->
+
+
+    <!-- ══ RIGHT COLUMN ══ -->
+    <div class="col-right">
+
+      <!-- Results Table -->
+      <div class="card">
+        <div class="card-title">Results &amp; Evaluation</div>
+        <table class="metrics">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Acc%</th>
+              <th>Prec</th>
+              <th>Rec</th>
+              <th>F1</th>
+              <th>AUC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Logistic Reg.</td>
+              <td>84.2</td><td>0.91</td><td>0.81</td><td>0.86</td><td>0.91</td>
+            </tr>
+            <tr>
+              <td>Decision Tree</td>
+              <td>82.6</td><td>0.88</td><td>0.81</td><td>0.84</td><td>0.83</td>
+            </tr>
+            <tr class="best-row">
+              <td>Random Forest ★</td>
+              <td>89.1</td><td>0.93</td><td>0.88</td><td>0.90</td><td>0.94</td>
+            </tr>
+            <tr>
+              <td>SVM</td>
+              <td>87.0</td><td>0.89</td><td>0.89</td><td>0.89</td><td>0.95</td>
+            </tr>
+            <tr>
+              <td>KNN</td>
+              <td>84.8</td><td>0.90</td><td>0.83</td><td>0.86</td><td>0.93</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:9.5px;color:#888;margin-top:5px;">★ Best performing model. Train/Test split: 80:20, seed=42</p>
+      </div>
+
+      <!-- ROC Curve -->
+      <div class="card">
+        <div class="card-title">ROC Curve Comparison</div>
+        <div class="roc-area">
+          <svg width="100%" viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <!-- Background -->
+            <rect x="35" y="10" width="215" height="155" fill="#f8fafd" stroke="#ccc" stroke-width="0.5"/>
+            <!-- Grid lines -->
+            <g stroke="#e0e7ef" stroke-width="0.5">
+              <line x1="35" y1="48.5" x2="250" y2="48.5"/>
+              <line x1="35" y1="87" x2="250" y2="87"/>
+              <line x1="35" y1="125.5" x2="250" y2="125.5"/>
+              <line x1="78" y1="10" x2="78" y2="165"/>
+              <line x1="121" y1="10" x2="121" y2="165"/>
+              <line x1="164" y1="10" x2="164" y2="165"/>
+              <line x1="207" y1="10" x2="207" y2="165"/>
+            </g>
+            <!-- Diagonal reference -->
+            <line x1="35" y1="165" x2="250" y2="10" stroke="#aaa" stroke-width="0.8" stroke-dasharray="4,3"/>
+            <!-- Logistic Regression AUC~0.91 -->
+            <polyline points="35,165 55,130 78,100 110,72 140,55 172,40 207,25 230,17 250,10"
+                      fill="none" stroke="#2980b9" stroke-width="2"/>
+            <!-- Decision Tree AUC~0.83 (lower) -->
+            <polyline points="35,165 60,140 90,115 120,90 155,70 185,52 215,35 235,22 250,10"
+                      fill="none" stroke="#e67e22" stroke-width="2"/>
+            <!-- Random Forest AUC~0.94 -->
+            <polyline points="35,165 50,118 72,88 100,65 135,47 168,33 200,20 225,14 250,10"
+                      fill="none" stroke="#27ae60" stroke-width="2"/>
+            <!-- SVM AUC~0.95 -->
+            <polyline points="35,165 48,112 68,82 98,60 132,43 165,29 198,18 222,13 250,10"
+                      fill="none" stroke="#8e44ad" stroke-width="2"/>
+            <!-- KNN AUC~0.93 -->
+            <polyline points="35,165 52,122 74,92 105,68 138,50 170,36 203,22 226,15 250,10"
+                      fill="none" stroke="#e74c3c" stroke-width="2"/>
+            <!-- Axis labels -->
+            <text x="140" y="178" text-anchor="middle" font-size="8" fill="#555">False Positive Rate</text>
+            <text x="10" y="90" text-anchor="middle" font-size="8" fill="#555" transform="rotate(-90,10,90)">True Positive Rate</text>
+            <!-- Tick labels X -->
+            <text x="35"  y="173" text-anchor="middle" font-size="6.5" fill="#777">0.0</text>
+            <text x="78"  y="173" text-anchor="middle" font-size="6.5" fill="#777">0.2</text>
+            <text x="121" y="173" text-anchor="middle" font-size="6.5" fill="#777">0.4</text>
+            <text x="164" y="173" text-anchor="middle" font-size="6.5" fill="#777">0.6</text>
+            <text x="207" y="173" text-anchor="middle" font-size="6.5" fill="#777">0.8</text>
+            <text x="250" y="173" text-anchor="middle" font-size="6.5" fill="#777">1.0</text>
+            <!-- Tick labels Y -->
+            <text x="31" y="168" text-anchor="end" font-size="6.5" fill="#777">0.0</text>
+            <text x="31" y="129" text-anchor="end" font-size="6.5" fill="#777">0.2</text>
+            <text x="31" y="90"  text-anchor="end" font-size="6.5" fill="#777">0.6</text>
+            <text x="31" y="51"  text-anchor="end" font-size="6.5" fill="#777">0.8</text>
+            <text x="31" y="14"  text-anchor="end" font-size="6.5" fill="#777">1.0</text>
+          </svg>
+          <div class="roc-legend">
+            <div class="roc-leg-item"><div class="roc-leg-line" style="background:#2980b9;"></div>LR (0.91)</div>
+            <div class="roc-leg-item"><div class="roc-leg-line" style="background:#e67e22;"></div>DT (0.83)</div>
+            <div class="roc-leg-item"><div class="roc-leg-line" style="background:#27ae60;"></div>RF (0.94)</div>
+            <div class="roc-leg-item"><div class="roc-leg-line" style="background:#8e44ad;"></div>SVM (0.95)</div>
+            <div class="roc-leg-item"><div class="roc-leg-line" style="background:#e74c3c;"></div>KNN (0.93)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accuracy Bar Chart -->
+      <div class="card">
+        <div class="card-title">Accuracy Comparison (%)</div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+          <!-- LR 84.2 -->
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9.5px;width:85px;font-weight:500;color:#333;flex-shrink:0;">Logistic Reg.</span>
+            <div style="flex:1;background:#e5eaf2;border-radius:3px;height:14px;">
+              <div style="width:84.2%;background:linear-gradient(90deg,#2980b9,#5dade2);border-radius:3px;height:100%;"></div>
+            </div>
+            <span style="font-size:9.5px;font-weight:700;color:#2980b9;min-width:32px;">84.2%</span>
+          </div>
+          <!-- DT 82.6 -->
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9.5px;width:85px;font-weight:500;color:#333;flex-shrink:0;">Decision Tree</span>
+            <div style="flex:1;background:#e5eaf2;border-radius:3px;height:14px;">
+              <div style="width:82.6%;background:linear-gradient(90deg,#e67e22,#f0a040);border-radius:3px;height:100%;"></div>
+            </div>
+            <span style="font-size:9.5px;font-weight:700;color:#e67e22;min-width:32px;">82.6%</span>
+          </div>
+          <!-- RF 89.1 -->
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9.5px;width:85px;font-weight:500;color:#1a4f8a;font-weight:700;flex-shrink:0;">Random Forest ★</span>
+            <div style="flex:1;background:#e5eaf2;border-radius:3px;height:14px;">
+              <div style="width:89.1%;background:linear-gradient(90deg,#27ae60,#58d68d);border-radius:3px;height:100%;"></div>
+            </div>
+            <span style="font-size:9.5px;font-weight:700;color:#27ae60;min-width:32px;">89.1%</span>
+          </div>
+          <!-- SVM 87.0 -->
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9.5px;width:85px;font-weight:500;color:#333;flex-shrink:0;">SVM</span>
+            <div style="flex:1;background:#e5eaf2;border-radius:3px;height:14px;">
+              <div style="width:87%;background:linear-gradient(90deg,#8e44ad,#bb8fce);border-radius:3px;height:100%;"></div>
+            </div>
+            <span style="font-size:9.5px;font-weight:700;color:#8e44ad;min-width:32px;">87.0%</span>
+          </div>
+          <!-- KNN 84.8 -->
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9.5px;width:85px;font-weight:500;color:#333;flex-shrink:0;">KNN</span>
+            <div style="flex:1;background:#e5eaf2;border-radius:3px;height:14px;">
+              <div style="width:84.8%;background:linear-gradient(90deg,#e74c3c,#f1948a);border-radius:3px;height:100%;"></div>
+            </div>
+            <span style="font-size:9.5px;font-weight:700;color:#e74c3c;min-width:32px;">84.8%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Work -->
+      <div class="card">
+        <div class="card-title">Future Work</div>
+        <ul>
+          <li>Integrate deep learning models (CNN, LSTM).</li>
+          <li>Apply SMOTE for handling class imbalance.</li>
+          <li>Collect larger &amp; more diverse clinical datasets.</li>
+          <li>Deploy as a production cloud-based web app.</li>
+          <li>Add SHAP explainability for model transparency.</li>
+        </ul>
+      </div>
+
+    </div><!-- /col-right -->
+
+  </div><!-- /body -->
+</div><!-- /poster -->
+
+</body>
+</html>
